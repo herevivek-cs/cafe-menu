@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <defs>
+    <radialGradient id="foamGrad" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="62%" stop-color="#f2e6d5"/>
+      <stop offset="100%" stop-color="#d2b695"/>
+    </radialGradient>
+    <filter id="foamShadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#foamShadow)">
+    <!-- Silky micro-foam disc -->
+    <path d="M134,116 C134,148 198,170 280,170 C362,170 426,148 426,116 L426,92 C426,124 362,146 280,146 C198,146 134,124 134,92 Z" fill="#e5d3bc"/>
+    <ellipse cx="280" cy="92" rx="146" ry="52" fill="url(#foamGrad)"/>
+    <!-- Latte art rosetta swirl -->
+    <path d="M280,62 C256,74 246,96 280,118 C314,96 304,74 280,62 Z" fill="#a8683c" opacity="0.55"/>
+    <path d="M280,68 C264,78 260,94 280,110 C300,94 296,78 280,68 Z" fill="#fdf6ec" opacity="0.88"/>
+    <path d="M238,88 C258,76 302,76 322,88" fill="none" stroke="#8f532a" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+    <!-- Vanilla bean flecks -->
+    <circle cx="242" cy="105" r="1.6" fill="#2f1c12"/>
+    <circle cx="315" cy="98" r="1.5" fill="#2f1c12"/>
+    <circle cx="292" cy="116" r="1.4" fill="#2f1c12"/>
+    <circle cx="264" cy="74" r="1.4" fill="#2f1c12"/>
+  </g>
+</svg>

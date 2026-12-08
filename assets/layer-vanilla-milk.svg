@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280">
+  <defs>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e8dccb" stop-opacity="0.92"/>
+      <stop offset="25%" stop-color="#fbf5eb" stop-opacity="0.96"/>
+      <stop offset="65%" stop-color="#f1e4d0" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#cfb89b" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="syrupBase" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d49547"/>
+      <stop offset="100%" stop-color="#7c4716"/>
+    </linearGradient>
+    <filter id="glassShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#glassShadow)">
+    <!-- Fluted cafe glass base with steamed milk + golden vanilla syrup -->
+    <path d="M148,58 L174,228 C176,246 222,258 280,258 C338,258 384,246 386,228 L412,58 Z" fill="url(#glassBody)"/>
+    <!-- Golden Madagascar vanilla syrup pool at bottom -->
+    <path d="M168,186 L174,228 C176,246 222,258 280,258 C338,258 384,246 386,228 L392,186 C364,200 324,206 280,206 C236,206 196,200 168,186 Z" fill="url(#syrupBase)" opacity="0.88"/>
+    <!-- Fluted glass ridges -->
+    <g stroke="#ffffff" stroke-width="2.2" opacity="0.45">
+      <line x1="184" y1="74" x2="202" y2="236"/>
+      <line x1="226" y1="80" x2="236" y2="246"/>
+      <line x1="280" y1="82" x2="280" y2="248"/>
+      <line x1="334" y1="80" x2="324" y2="246"/>
+      <line x1="376" y1="74" x2="358" y2="236"/>
+    </g>
+    <!-- Top milk meniscus -->
+    <ellipse cx="280" cy="58" rx="132" ry="38" fill="#faf3e7" stroke="#ffffff" stroke-width="2" stroke-opacity="0.65"/>
+    <ellipse cx="280" cy="60" rx="124" ry="32" fill="#f3e6d3"/>
+    <!-- Vanilla bean specks in syrup -->
+    <circle cx="240" cy="222" r="2" fill="#2c180c"/>
+    <circle cx="295" cy="232" r="1.8" fill="#2c180c"/>
+    <circle cx="330" cy="218" r="2" fill="#2c180c"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <defs>
+    <radialGradient id="matchaGrad" cx="46%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#8de265"/>
+      <stop offset="55%" stop-color="#3e8c34"/>
+      <stop offset="100%" stop-color="#1f531d"/>
+    </radialGradient>
+    <filter id="matchaShadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g filter="url(#matchaShadow)">
+    <path d="M138,118 C138,150 202,172 280,172 C358,172 422,150 422,118 L422,92 C422,124 358,146 280,146 C202,146 138,124 138,92 Z" fill="#225720"/>
+    <ellipse cx="280" cy="92" rx="142" ry="50" fill="url(#matchaGrad)"/>
+    <path d="M210,88 C242,72 318,108 354,88" fill="none" stroke="#c3f49e" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>

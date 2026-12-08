@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L’Aube Café — Layered Food Showcase, Ingredients &amp; Calories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <!-- Apple-Style Frosted Top Navigation -->
+  <header class="apple-nav no-print" aria-label="Primary navigation">
+    <div class="apple-nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-wordmark">L’AUBE</span>
+        <span class="brand-tag">CAFÉ · LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#stage-avocado-dukkah-tartine" class="nav-link">Layers</a>
+        <a href="#full-menu" class="nav-link">Full Menu (22)</a>
+        <button type="button" id="nav-check-btn" class="nav-pill-btn">
+          Check (<span id="nav-check-count">0</span>) · <span id="nav-check-kcal">0</span> kcal
+        </button>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" id="theme-toggle" class="util-btn" aria-pressed="true">
+          <span id="theme-label">Warm Paper</span>
+        </button>
+        <button type="button" id="expand-all-kcal" class="util-btn" aria-pressed="false">
+          <span id="expand-label">All Kcal Bars</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Apple Keynote Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-glow hero-glow-amber" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-sage" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">SMALL-BATCH ROASTERY &amp; LAYERED KITCHEN</div>
+        <h1 class="hero-title">
+          Crafted in layers.<br />
+          <span class="hero-title-gradient">Measured to the calorie.</span>
+        </h1>
+        <p class="hero-sub">
+          Not a static menu. Scroll down to watch our signature dishes separate layer by layer —
+          revealing every single ingredient, gram weight, and exact caloric count in real time.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#stage-avocado-dukkah-tartine" class="hero-primary-btn">Explore Layered Dishes ↓</a>
+          <a href="#full-menu" class="hero-secondary-btn">Browse All 22 Dishes</a>
+        </div>
+        <div class="hero-metrics-strip" id="masthead-stats">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Floating Interactive 3D Hero Stack -->
+      <div class="hero-stage" id="hero-parallax-stage" aria-hidden="true">
+        <img src="./assets/layer-beans.svg" alt="" class="hero-float hero-beans" data-depth="28" />
+        <img src="./assets/layer-egg.svg" alt="" class="hero-float hero-egg" data-depth="42" />
+        <img src="./assets/layer-avocado.svg" alt="" class="hero-float hero-avo" data-depth="24" />
+        <img src="./assets/layer-sourdough.svg" alt="" class="hero-float hero-bread" data-depth="14" />
+        <img src="./assets/layer-foam.svg" alt="" class="hero-float hero-foam" data-depth="34" />
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll to deconstruct</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2. Apple-Style Scroll-Animated Exploded-Layer Stages -->
+  <section class="scroll-showcase" aria-label="Interactive exploded dish layers">
+    <div id="scroll-stages-root">
+      <!-- Rendered dynamically by scroll-stages.js -->
+    </div>
+  </section>
+
+  <!-- 3. Complete Interactive Café Menu (All 22 Dishes) + Live Guest Check -->
+  <section class="full-menu-wrapper" id="full-menu">
+    <div class="full-menu-intro reveal-on-scroll">
+      <div class="section-eyebrow">COMPLETE DAILY MENU · 22 DISHES</div>
+      <h2 class="full-menu-heading">Every Dish. Every Ingredient. Every Calorie.</h2>
+      <p class="full-menu-sub">
+        Filter by dietary needs, search any ingredient, swap plant milks to recalculate calories live,
+        or inspect per-ingredient calorie breakdowns across all six café sections.
+      </p>
+      <div class="dietary-legend" aria-label="Dietary key">
+        <span><strong>V</strong> Vegetarian</span>
+        <span><strong>VG</strong> Vegan</span>
+        <span><strong>GF</strong> Gluten-Free</span>
+        <span><strong>DF</strong> Dairy-Free</span>
+        <span><strong>NF</strong> Nut-Free</span>
+      </div>
+    </div>
+
+    <div class="cafe-workspace">
+      <main class="menu-sheet" id="menu-sheet">
+        <div class="menu-inner-frame">
+          <!-- Sticky Dynamic Filter Bar -->
+          <section class="menu-controls no-print" aria-label="Menu search and filters">
+            <div class="controls-row-top">
+              <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input
+                  type="search"
+                  id="menu-search"
+                  placeholder="Search dish or ingredient (e.g. avocado, oat, pistachio, cardamom)…"
+                  aria-label="Search dishes or ingredients"
+                />
+                <button type="button" id="clear-search" class="clear-search hidden" aria-label="Clear search">✕</button>
+              </div>
+              <div class="select-group">
+                <label class="sr-only" for="calorie-filter">Calorie filter</label>
+                <select id="calorie-filter" class="control-select">
+                  <option value="all">All Calories</option>
+                  <option value="under-250">Light (&lt; 250 kcal)</option>
+                  <option value="under-450">Balanced (&lt; 450 kcal)</option>
+                  <option value="hearty">Hearty (450+ kcal)</option>
+                </select>
+                <label class="sr-only" for="sort-select">Sort dishes</label>
+                <select id="sort-select" class="control-select">
+                  <option value="menu">Menu Order</option>
+                  <option value="kcal-asc">Calories: Low → High</option>
+                  <option value="kcal-desc">Calories: High → Low</option>
+                  <option value="price-asc">Price: Low → High</option>
+                </select>
+              </div>
+            </div>
+
+            <nav class="category-tabs" id="category-tabs" aria-label="Menu categories">
+              <!-- Populated dynamically -->
+            </nav>
+
+            <div class="dietary-pills" id="dietary-pills" role="group" aria-label="Dietary filters">
+              <span class="filter-label">Dietary:</span>
+              <button type="button" class="diet-pill" data-diet="VG">VG · Vegan</button>
+              <button type="button" class="diet-pill" data-diet="V">V · Vegetarian</button>
+              <button type="button" class="diet-pill" data-diet="GF">GF · Gluten-Free</button>
+              <button type="button" class="diet-pill" data-diet="DF">DF · Dairy-Free</button>
+              <button type="button" class="diet-pill" data-diet="NF">NF · Nut-Free</button>
+              <button type="button" id="reset-filters" class="reset-link hidden">Reset all</button>
+            </div>
+          </section>
+
+          <!-- Dynamic Menu Sections Container -->
+          <div id="menu-sections" class="menu-sections" aria-live="polite">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state hidden">
+            <p class="empty-title">No dishes match those exact menu filters.</p>
+            <p class="empty-sub">Try clearing an ingredient search or relaxing your calorie/dietary filter.</p>
+            <button type="button" id="empty-reset-btn" class="primary-outline-btn">Show Full Café Menu</button>
+          </div>
+
+          <!-- Printed Menu Footer -->
+          <footer class="menu-footer">
+            <div class="footer-rule"></div>
+            <p>
+              Calorie values reflect standard kitchen portions using USDA &amp; supplier nutritional assays.
+              2,000 calories a day is used for general nutrition advice, but calorie needs vary.
+            </p>
+            <p class="footer-note">Please alert your barista or server to any severe allergies before ordering.</p>
+          </footer>
+        </div>
+      </main>
+
+      <!-- Live Guest Check / Order Slip -->
+      <aside class="guest-check-panel no-print" id="guest-check-aside" aria-label="Guest check and calorie summary">
+        <div class="guest-check" id="guest-check">
+          <div class="check-perforation" aria-hidden="true"></div>
+          <div class="check-header">
+            <div>
+              <div class="check-kicker">L’AUBE ROASTERY</div>
+              <h2 class="check-title">Guest Check</h2>
+            </div>
+            <div class="check-meta">
+              <span class="check-number">TABLE #04</span>
+              <span id="check-item-count" class="check-count">0 items</span>
+            </div>
+          </div>
+
+          <!-- Live Calorie Budget Meter -->
+          <div class="calorie-meter-box">
+            <div class="meter-row">
+              <span class="meter-label">Meal Energy</span>
+              <span class="meter-value"><strong id="check-total-kcal">0</strong> kcal</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0" id="calorie-progressbar">
+              <div class="meter-fill" id="calorie-meter-fill" style="width: 0%"></div>
+            </div>
+            <div class="meter-caption" id="calorie-meter-caption">0% of 2,000 kcal daily reference</div>
+          </div>
+
+          <!-- Order Lines -->
+          <div id="check-lines" class="check-lines">
+            <div class="check-empty">
+              <p>Your table check is empty.</p>
+              <span>Click <strong>+ Add</strong> beside any dish on the menu or scroll stage to tally calories &amp; price.</span>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="check-totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span id="check-subtotal">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Estimated Tax (8.5%)</span>
+              <span id="check-tax">$0.00</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total</span>
+              <span id="check-total">$0.00</span>
+            </div>
+          </div>
+
+          <div class="check-actions">
+            <button type="button" id="place-order-btn" class="place-order-btn" disabled>
+              Send to Bar &amp; Kitchen
+            </button>
+            <button type="button" id="clear-order-btn" class="clear-order-btn hidden">
+              Clear Check
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mobile Floating Check Button -->
+  <button type="button" id="mobile-check-fab" class="mobile-check-fab no-print">
+    <span>Guest Check</span>
+    <span class="fab-pill"><span id="fab-count">0</span> · <span id="fab-kcal">0</span> kcal · <span id="fab-total">$0.00</span></span>
+  </button>
+
+  <!-- Order Confirmation Modal -->
+  <div id="order-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-eyebrow">KITCHEN &amp; ESPRESSO BAR TICKET</div>
+      <h3 id="modal-title" class="modal-title">Order Sent to Table #04</h3>
+      <p class="modal-copy" id="modal-summary"></p>
+      <div id="modal-items" class="modal-items"></div>
+      <div class="modal-actions">
+        <button type="button" id="close-modal-btn" class="place-order-btn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

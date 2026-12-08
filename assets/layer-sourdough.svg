@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="crust" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4e2c15"/>
+      <stop offset="35%" stop-color="#874f24"/>
+      <stop offset="70%" stop-color="#6b3b18"/>
+      <stop offset="100%" stop-color="#3c200e"/>
+    </linearGradient>
+    <linearGradient id="crumb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2dfb8"/>
+      <stop offset="55%" stop-color="#dfc08b"/>
+      <stop offset="100%" stop-color="#bc9156"/>
+    </linearGradient>
+    <filter id="breadShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <g filter="url(#breadShadow)">
+    <!-- Thick side edge of sourdough -->
+    <path d="M84,114 C84,158 175,190 320,190 C465,190 556,158 556,114 L556,90 C556,132 465,164 320,164 C175,164 84,132 84,90 Z" fill="url(#crust)"/>
+    <!-- Top toasted surface -->
+    <ellipse cx="320" cy="96" rx="236" ry="66" fill="url(#crust)"/>
+    <ellipse cx="320" cy="94" rx="218" ry="56" fill="url(#crumb)"/>
+    <!-- Golden grill toast marks & airy sourdough alveoli -->
+    <g stroke="#9d6431" stroke-width="5" stroke-linecap="round" opacity="0.32">
+      <line x1="168" y1="68" x2="228" y2="122"/>
+      <line x1="258" y1="54" x2="328" y2="132"/>
+      <line x1="354" y1="54" x2="424" y2="130"/>
+      <line x1="444" y1="66" x2="492" y2="114"/>
+    </g>
+    <g fill="#9f7440" opacity="0.52">
+      <ellipse cx="182" cy="96" rx="10" ry="5.5" transform="rotate(-12 182 96)"/>
+      <ellipse cx="242" cy="82" rx="14" ry="7" transform="rotate(14 242 82)"/>
+      <ellipse cx="298" cy="112" rx="12" ry="6" transform="rotate(-6 298 112)"/>
+      <ellipse cx="364" cy="86" rx="16" ry="7.5" transform="rotate(8 364 86)"/>
+      <ellipse cx="426" cy="108" rx="11" ry="5" transform="rotate(-16 426 108)"/>
+      <ellipse cx="472" cy="88" rx="9" ry="4.5"/>
+    </g>
+  </g>
+</svg>

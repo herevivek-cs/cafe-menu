@@ -1,0 +1,1747 @@
+/* ==========================================================================
+   L'Aube Café — Apple-Style Layered Scroll Showcase + Interactive Menu
+   ========================================================================== */
+
+:root,
+[data-theme="obsidian"] {
+  --bg-page: #050507;
+  --bg-elevated: #0e0e12;
+  --bg-card: #141418;
+  --bg-card-alt: #1b1b21;
+  --bg-glass: rgba(14, 14, 18, 0.78);
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #b8b8c2;
+  --ink-muted: #868691;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent-amber: #f59e0b;
+  --accent-roast: #e68a45;
+  --accent-roast-soft: rgba(230, 138, 69, 0.14);
+  --accent-sage: #5ec27e;
+  --accent-sage-soft: rgba(94, 194, 126, 0.14);
+  --highlight-bg: rgba(245, 158, 11, 0.28);
+  --highlight-ink: #fef3c7;
+  --shadow-stage: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="paper"] {
+  --bg-page: #f5efe4;
+  --bg-elevated: #fbf7ef;
+  --bg-card: #fffdf8;
+  --bg-card-alt: #f2eadc;
+  --bg-glass: rgba(251, 247, 239, 0.84);
+  --ink-primary: #1d1712;
+  --ink-secondary: #534538;
+  --ink-muted: #7c6b5a;
+  --border-subtle: rgba(68, 49, 32, 0.13);
+  --border-strong: rgba(68, 49, 32, 0.28);
+  --accent-amber: #b86614;
+  --accent-roast: #9c4221;
+  --accent-roast-soft: rgba(156, 66, 33, 0.11);
+  --accent-sage: #2f6b43;
+  --accent-sage-soft: rgba(47, 107, 67, 0.11);
+  --highlight-bg: #fde7a9;
+  --highlight-ink: #2a1806;
+  --shadow-stage: 0 24px 64px rgba(38, 25, 14, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  color: var(--ink-primary);
+  background: var(--bg-page);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ==========================================================================
+   1. Frosted Apple Navigation
+   ========================================================================== */
+.apple-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 56px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.apple-nav-inner {
+  max-width: 1360px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.brand-wordmark {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.brand-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-roast);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.nav-link {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+}
+
+.nav-pill-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--accent-roast-soft);
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 0.34rem 0.85rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.util-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.util-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   2. Hero Section (Apple Keynote Intro)
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 1.25rem 4.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.hero-glow-amber {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, #e68a45, transparent 70%);
+  top: -120px;
+  right: 8%;
+}
+
+.hero-glow-sage {
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, #388e5c, transparent 70%);
+  bottom: -140px;
+  left: 6%;
+}
+
+.hero-inner {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-roast);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.7rem, 5.4vw, 4.65rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin: 0 0 1.25rem;
+}
+
+.hero-title-gradient {
+  background: linear-gradient(120deg, var(--accent-amber), #ffd28c 55%, var(--accent-sage));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--ink-secondary);
+  max-width: 560px;
+  margin: 0 0 1.85rem;
+  line-height: 1.6;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: var(--bg-page);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.hero-primary-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.82rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: background 0.18s ease;
+}
+
+.hero-secondary-btn:hover {
+  background: var(--border-subtle);
+}
+
+.hero-metrics-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+/* Hero Interactive Floating 3D Food Layers */
+.hero-stage {
+  position: relative;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.hero-float {
+  position: absolute;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-beans {
+  width: 390px;
+  top: 22px;
+  right: 12px;
+  opacity: 0.9;
+}
+
+.hero-egg {
+  width: 310px;
+  top: 46px;
+  left: 50%;
+  margin-left: -155px;
+  z-index: 4;
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.hero-avo {
+  width: 370px;
+  top: 158px;
+  left: 50%;
+  margin-left: -185px;
+  z-index: 3;
+  animation: floatSlow 6s ease-in-out infinite reverse;
+}
+
+.hero-bread {
+  width: 400px;
+  top: 256px;
+  left: 50%;
+  margin-left: -200px;
+  z-index: 2;
+}
+
+.hero-foam {
+  width: 240px;
+  bottom: 10px;
+  right: 18px;
+  z-index: 5;
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -10px;
+  }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(to bottom, var(--accent-roast), transparent);
+}
+
+/* ==========================================================================
+   3. Sticky Scroll-Animated Exploded-Layer Stages
+   ========================================================================== */
+.scroll-showcase {
+  position: relative;
+}
+
+.scroll-stage-track {
+  min-height: 195vh;
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.scroll-stage-sticky {
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 1.25rem;
+  overflow: hidden;
+}
+
+.stage-grid {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.stage-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-roast);
+  margin-bottom: 0.55rem;
+}
+
+.stage-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.06;
+  margin: 0 0 0.5rem;
+}
+
+.stage-headline {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 0 0 0.55rem;
+}
+
+.stage-desc {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1.25rem;
+  max-width: 500px;
+}
+
+.stage-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stage-kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+}
+
+.kpi-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 0.18rem;
+}
+
+.kpi-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.kpi-value small {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.stage-milk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.stage-milk-pill {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.34rem 0.82rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stage-milk-pill.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+.stage-ingredients-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.stage-ing-chip {
+  font-size: 0.75rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.stage-ing-chip strong {
+  color: var(--ink-primary);
+}
+
+.stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.stage-add-btn {
+  appearance: none;
+  border: none;
+  background: var(--accent-roast);
+  color: #fffaf4;
+  border-radius: 999px;
+  padding: 0.68rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.stage-add-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.stage-explode-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 0.68rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.stage-explode-btn[aria-pressed="true"] {
+  border-color: var(--accent-sage);
+  color: var(--accent-sage);
+}
+
+.stage-progress-track {
+  height: 3px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 360px;
+}
+
+.stage-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-amber), var(--accent-sage));
+  transition: width 0.08s linear;
+}
+
+/* Right Exploding Layers Canvas */
+.stage-canvas {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-halo {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.24;
+  background: radial-gradient(circle, var(--accent-roast), transparent 70%);
+  pointer-events: none;
+}
+
+.accent-emerald .stage-halo {
+  background: radial-gradient(circle, #388e5c, transparent 70%);
+}
+
+.accent-pistachio .stage-halo {
+  background: radial-gradient(circle, #8ab74d, transparent 70%);
+}
+
+.accent-gold .stage-halo {
+  background: radial-gradient(circle, #eab308, transparent 70%);
+}
+
+.layers-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.food-layer {
+  position: absolute;
+  width: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.layer-artwork {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.layer-callout {
+  position: absolute;
+  top: 50%;
+  margin-top: -26px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.food-layer.side-left .layer-callout {
+  right: 88%;
+  flex-direction: row-reverse;
+}
+
+.food-layer.side-right .layer-callout {
+  left: 88%;
+}
+
+.callout-stem {
+  width: 36px;
+  height: 1px;
+  background: var(--border-strong);
+  position: relative;
+}
+
+.callout-stem::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+}
+
+.side-left .callout-stem::after {
+  right: -3px;
+}
+
+.side-right .callout-stem::after {
+  left: -3px;
+}
+
+.callout-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.42rem 0.72rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.callout-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.callout-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  color: var(--ink-secondary);
+}
+
+.callout-meta strong {
+  color: var(--accent-amber);
+}
+
+/* ==========================================================================
+   4. Complete Interactive Menu Section + Guest Check
+   ========================================================================== */
+.full-menu-wrapper {
+  padding: 4.5rem 1.25rem 5rem;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.full-menu-intro {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 2.5rem;
+}
+
+.section-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-roast);
+  margin-bottom: 0.5rem;
+}
+
+.full-menu-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  margin: 0 0 0.65rem;
+  line-height: 1.08;
+}
+
+.full-menu-sub {
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin: 0 0 1rem;
+}
+
+.dietary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.15rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.dietary-legend strong {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent-sage);
+  margin-right: 0.22rem;
+}
+
+.cafe-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.menu-sheet {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem 2rem;
+  box-shadow: var(--shadow-stage);
+}
+
+/* Sticky Menu Filters */
+.menu-controls {
+  position: sticky;
+  top: 56px;
+  z-index: 25;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 0 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.controls-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.8rem;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+#menu-search {
+  width: 100%;
+  padding: 0.58rem 2.1rem 0.58rem 2.15rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+#menu-search:focus {
+  outline: none;
+  border-color: var(--accent-roast);
+}
+
+.clear-search {
+  position: absolute;
+  right: 0.55rem;
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.select-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.control-select {
+  padding: 0.54rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.cat-tab {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.34rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-tab.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+.dietary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filter-label {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-right: 0.2rem;
+}
+
+.diet-pill {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.73rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.diet-pill.active {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: #ffffff;
+}
+
+.reset-link {
+  background: none;
+  border: none;
+  color: var(--accent-roast);
+  font-size: 0.76rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Menu Sections & Cards */
+.menu-section {
+  margin-bottom: 2.4rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.section-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-roast);
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.72rem;
+  margin: 0.1rem 0 0;
+}
+
+.section-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.dish-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.22s ease, border-color 0.22s ease, opacity 0.45s ease;
+}
+
+.dish-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-on-scroll.is-visible,
+.dish-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dish-top-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.dish-thumb-wrap {
+  width: 66px;
+  height: 54px;
+  border-radius: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.dish-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.dish-card:hover .dish-thumb {
+  transform: scale(1.08) translateY(-2px);
+}
+
+.dish-headline {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.dish-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.dish-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.dish-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.kcal-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.46rem;
+  border-radius: 6px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-amber);
+}
+
+.dish-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.dish-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.dish-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.diet-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.badge-featured {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: var(--accent-roast-soft);
+  color: var(--accent-roast);
+  font-weight: 600;
+}
+
+.diet-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.63rem;
+  font-weight: 600;
+  padding: 0.08rem 0.35rem;
+  border-radius: 4px;
+  background: var(--accent-sage-soft);
+  color: var(--accent-sage);
+}
+
+.add-btn {
+  appearance: none;
+  border: 1px solid var(--accent-roast);
+  background: transparent;
+  color: var(--accent-roast);
+  border-radius: 999px;
+  padding: 0.2rem 0.64rem;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: var(--accent-roast);
+  color: #ffffff;
+}
+
+.add-btn.in-check {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: #ffffff;
+}
+
+/* Always-Visible Ingredients Block */
+.ingredients-block {
+  background: var(--bg-card-alt);
+  border-radius: 10px;
+  padding: 0.55rem 0.72rem;
+  font-size: 0.78rem;
+}
+
+.ingredients-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.22rem;
+}
+
+.ingredients-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.breakdown-toggle {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--accent-roast);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ingredients-inline {
+  margin: 0;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.ingredients-inline .ing-amt {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+
+.ing-sep {
+  color: var(--ink-muted);
+  margin: 0 0.22rem;
+}
+
+mark.search-hit {
+  background: var(--highlight-bg);
+  color: var(--highlight-ink);
+  padding: 0 0.16rem;
+  border-radius: 3px;
+}
+
+.kcal-breakdown {
+  margin-top: 0.45rem;
+  padding-top: 0.42rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 54px;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.73rem;
+}
+
+.breakdown-name {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breakdown-bar-wrap {
+  height: 5px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.breakdown-bar {
+  height: 100%;
+  background: var(--accent-roast);
+  border-radius: 999px;
+}
+
+.breakdown-kcal {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+.breakdown-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.25rem;
+  margin-top: 0.15rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+}
+
+.milk-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.milk-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.milk-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 0.14rem 0.5rem;
+  font-size: 0.69rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.milk-btn.active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-page);
+}
+
+/* Empty & Footer */
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+}
+
+.primary-outline-btn {
+  border: 1px solid var(--accent-roast);
+  background: transparent;
+  color: var(--accent-roast);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.footer-rule {
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   5. Guest Check Sidebar
+   ========================================================================== */
+.guest-check-panel {
+  position: sticky;
+  top: 72px;
+}
+
+.guest-check {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-stage);
+}
+
+.check-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.check-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.check-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  margin: 0.08rem 0 0;
+  line-height: 1;
+}
+
+.check-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.check-number {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--accent-roast);
+  font-weight: 600;
+}
+
+.check-count {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.calorie-meter-box {
+  margin: 0.85rem 0;
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-card-alt);
+  border-radius: 10px;
+}
+
+.meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
+.meter-value {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.meter-track {
+  height: 7px;
+  background: var(--border-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-sage), var(--accent-amber));
+  transition: width 0.25s ease;
+}
+
+.meter-caption {
+  margin-top: 0.3rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+}
+
+.check-lines {
+  max-height: 290px;
+  overflow-y: auto;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.check-empty {
+  padding: 1.4rem 0.4rem;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.check-line {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.check-line:last-child {
+  border-bottom: none;
+}
+
+.check-line-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.check-line-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.check-line-variant {
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+}
+
+.check-line-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.check-line-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.check-line-kcal {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--accent-amber);
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 0.08rem 0.35rem;
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  color: var(--ink-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+}
+
+.check-totals {
+  padding: 0.75rem 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.total-row span:last-child {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.grand-total {
+  margin-top: 0.25rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.check-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.place-order-btn {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-roast);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.place-order-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.clear-order-btn {
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.mobile-check-fab {
+  display: none;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 5, 7, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.modal-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-sage);
+  margin-bottom: 0.25rem;
+}
+
+.modal-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  margin: 0 0 0.5rem;
+}
+
+.modal-copy {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin: 0 0 0.9rem;
+}
+
+.modal-items {
+  background: var(--bg-card-alt);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 1rem;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.82rem;
+}
+
+.modal-item-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.modal-item-row:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .hero-inner,
+  .stage-grid,
+  .cafe-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stage {
+    height: 360px;
+  }
+
+  .scroll-stage-track {
+    min-height: 145vh;
+  }
+
+  .scroll-stage-sticky {
+    height: auto;
+    min-height: calc(100vh - 56px);
+  }
+
+  .stage-canvas {
+    height: 380px;
+  }
+
+  .food-layer {
+    width: 240px;
+  }
+
+  .food-layer.side-left .layer-callout {
+    right: 72%;
+  }
+
+  .food-layer.side-right .layer-callout {
+    left: 72%;
+  }
+
+  .guest-check-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 65;
+    padding: 0.75rem 1rem 4.5rem;
+    background: rgba(5, 5, 7, 0.62);
+    backdrop-filter: blur(8px);
+    display: none;
+  }
+
+  .guest-check-panel.mobile-open {
+    display: block;
+  }
+
+  .mobile-check-fab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.85rem;
+    z-index: 70;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--ink-primary);
+    color: var(--bg-page);
+    padding: 0.72rem 1.15rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
+
+  .dishes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-callout {
+    display: none;
+  }
+
+  .menu-sheet {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-float {
+    animation: none;
+  }
+}

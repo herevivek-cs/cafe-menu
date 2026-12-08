@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220">
+  <defs>
+    <radialGradient id="pistCream" cx="46%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#c3df7f"/>
+      <stop offset="60%" stop-color="#87b249"/>
+      <stop offset="100%" stop-color="#537c24"/>
+    </radialGradient>
+    <filter id="pistShadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g filter="url(#pistShadow)">
+    <!-- Roasted Sicilian pistachio frangipane ribbon + crushed pistachio topping -->
+    <path d="M150,126 C150,154 224,174 320,174 C416,174 490,154 490,126 L490,104 C490,130 416,148 320,148 C224,148 150,130 150,104 Z" fill="#5e872d"/>
+    <ellipse cx="320" cy="104" rx="170" ry="44" fill="url(#pistCream)"/>
+    <path d="M204,104 C248,84 294,122 340,96 C382,76 416,112 442,98" fill="none" stroke="#def1a8" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+    <!-- Crushed roasted pistachio nuggets -->
+    <g fill="#6fa332">
+      <polygon points="222,92 234,84 240,96 226,102"/>
+      <polygon points="282,102 296,94 302,108 286,112"/>
+      <polygon points="348,88 362,82 366,94 352,98"/>
+      <polygon points="402,104 416,96 420,110 406,114"/>
+    </g>
+    <g fill="#9e6438">
+      <circle cx="262" cy="94" r="4"/>
+      <circle cx="324" cy="112" r="4.5"/>
+      <circle cx="384" cy="94" r="4"/>
+    </g>
+    <!-- Delicate snow sugar dusting -->
+    <g fill="#ffffff" opacity="0.82">
+      <circle cx="246" cy="86" r="2.2"/>
+      <circle cx="310" cy="88" r="2.6"/>
+      <circle cx="364" cy="106" r="2.1"/>
+      <circle cx="272" cy="114" r="2"/>
+      <circle cx="394" cy="86" r="2.3"/>
+      <circle cx="336" cy="82" r="1.8"/>
+    </g>
+  </g>
+</svg>

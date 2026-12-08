@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280">
+  <defs>
+    <linearGradient id="basqueTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6b2d0c"/>
+      <stop offset="55%" stop-color="#3e1505"/>
+      <stop offset="100%" stop-color="#1f0802"/>
+    </linearGradient>
+    <linearGradient id="basqueCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef4d9"/>
+      <stop offset="65%" stop-color="#f5dfb0"/>
+      <stop offset="100%" stop-color="#dfb774"/>
+    </linearGradient>
+    <filter id="cakeShadow" x="-15%" y="-18%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#cakeShadow)">
+    <!-- Basque cheesecake wedge -->
+    <polygon points="156,118 434,76 462,196 156,228" fill="url(#basqueCenter)"/>
+    <polygon points="156,118 434,76 318,48 156,118" fill="url(#basqueTop)"/>
+    <!-- Caramelized crust edge -->
+    <path d="M434,76 C452,108 462,152 462,196 L444,200 C444,158 434,114 418,80 Z" fill="#4f1e07"/>
+    <!-- Sea salt crystals on top -->
+    <polygon points="264,86 270,83 273,89 266,91" fill="#ffffff" opacity="0.88"/>
+    <polygon points="322,74 328,72 330,78 324,79" fill="#ffffff" opacity="0.85"/>
+    <polygon points="292,98 297,95 300,101 294,102" fill="#ffffff" opacity="0.8"/>
+  </g>
+</svg>

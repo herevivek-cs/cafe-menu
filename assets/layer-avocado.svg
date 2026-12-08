@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
+  <defs>
+    <linearGradient id="avoTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8d86b"/>
+      <stop offset="55%" stop-color="#76b041"/>
+      <stop offset="100%" stop-color="#4c7f27"/>
+    </linearGradient>
+    <linearGradient id="avoSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5d9432"/>
+      <stop offset="100%" stop-color="#355b1a"/>
+    </linearGradient>
+    <filter id="avoShadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <g filter="url(#avoShadow)">
+    <!-- 3D thick avocado mash slab -->
+    <path d="M98,128 C98,162 184,186 320,186 C456,186 542,162 542,128 L542,102 C542,134 456,158 320,158 C184,158 98,134 98,102 Z" fill="url(#avoSide)"/>
+    <ellipse cx="320" cy="102" rx="222" ry="56" fill="url(#avoTop)"/>
+    <!-- Creamy swirls -->
+    <path d="M168,102 C210,82 260,118 320,96 C378,76 428,114 472,96" fill="none" stroke="#c3e98d" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <path d="M210,122 C265,108 320,132 390,116 C432,108 465,120 490,110" fill="none" stroke="#b3df79" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    <!-- Pickled shallot rings -->
+    <ellipse cx="242" cy="96" rx="26" ry="11" transform="rotate(-8 242 96)" fill="none" stroke="#d9468f" stroke-width="4.5" opacity="0.9"/>
+    <ellipse cx="395" cy="106" rx="28" ry="12" transform="rotate(10 395 106)" fill="none" stroke="#e11d74" stroke-width="4.5" opacity="0.88"/>
+    <ellipse cx="322" cy="88" rx="22" ry="9" fill="none" stroke="#ec4899" stroke-width="3.5" opacity="0.85"/>
+    <!-- Hazelnut & sesame dukkah -->
+    <g fill="#f6e3ba">
+      <ellipse cx="192" cy="96" rx="4" ry="2.2" transform="rotate(20 192 96)"/>
+      <ellipse cx="275" cy="108" rx="4" ry="2.2" transform="rotate(-15 275 108)"/>
+      <ellipse cx="352" cy="98" rx="4" ry="2.2" transform="rotate(35 352 98)"/>
+      <ellipse cx="436" cy="98" rx="4" ry="2.2" transform="rotate(-25 436 98)"/>
+      <ellipse cx="310" cy="118" rx="3.8" ry="2" transform="rotate(10 310 118)"/>
+    </g>
+    <g fill="#8c5425">
+      <circle cx="220" cy="112" r="4.5"/>
+      <circle cx="294" cy="94" r="5"/>
+      <circle cx="368" cy="112" r="4.8"/>
+      <circle cx="456" cy="108" r="4.2"/>
+      <circle cx="176" cy="108" r="4"/>
+      <circle cx="336" cy="122" r="4.2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220">
+  <defs>
+    <linearGradient id="cremaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d68b45"/>
+      <stop offset="50%" stop-color="#8b4219"/>
+      <stop offset="100%" stop-color="#3b1808"/>
+    </linearGradient>
+    <filter id="espShadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <g filter="url(#espShadow)">
+    <!-- Espresso liquid ribbon disc -->
+    <path d="M140,120 C140,152 202,174 280,174 C358,174 420,152 420,120 L420,92 C420,124 358,146 280,146 C202,146 140,124 140,92 Z" fill="#2b1207"/>
+    <ellipse cx="280" cy="92" rx="140" ry="50" fill="url(#cremaGrad)"/>
+    <!-- Tiger-stripe crema swirls -->
+    <path d="M192,92 C232,74 328,110 368,90" fill="none" stroke="#eab06e" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+    <path d="M214,108 C252,96 310,120 348,104" fill="none" stroke="#53220d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

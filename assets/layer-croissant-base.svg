@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280">
+  <defs>
+    <linearGradient id="croisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2bd62"/>
+      <stop offset="50%" stop-color="#c97423"/>
+      <stop offset="100%" stop-color="#7c3a0f"/>
+    </linearGradient>
+    <linearGradient id="croisShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#df8c33"/>
+      <stop offset="100%" stop-color="#71330c"/>
+    </linearGradient>
+    <filter id="croisShadow" x="-12%" y="-18%" width="124%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#croisShadow)">
+    <!-- Laminated croissant crescent horns & layered ridges -->
+    <path d="M98,176 C122,126 196,86 320,86 C444,86 518,126 542,176 C524,202 478,208 446,192 C416,204 372,212 320,212 C268,212 224,204 194,192 C162,208 116,202 98,176 Z" fill="url(#croisGrad)"/>
+    <!-- Lamination bands -->
+    <path d="M190,108 C206,142 204,174 192,194" fill="none" stroke="#6f320d" stroke-width="5" opacity="0.42"/>
+    <path d="M250,90 C264,132 260,176 248,204" fill="none" stroke="#6f320d" stroke-width="5.5" opacity="0.45"/>
+    <path d="M320,86 C322,130 322,176 320,212" fill="none" stroke="#6f320d" stroke-width="5.5" opacity="0.4"/>
+    <path d="M390,90 C376,132 380,176 392,204" fill="none" stroke="#6f320d" stroke-width="5.5" opacity="0.45"/>
+    <path d="M450,108 C434,142 436,174 448,194" fill="none" stroke="#6f320d" stroke-width="5" opacity="0.42"/>
+    <!-- Flaky golden highlights -->
+    <path d="M276,96 C305,90 335,90 364,96" fill="none" stroke="#fde29e" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M208,118 C222,110 238,108 248,112" fill="none" stroke="#fce097" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M432,118 C418,110 402,108 392,112" fill="none" stroke="#fce097" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>

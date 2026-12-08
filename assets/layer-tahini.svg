@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200">
+  <defs>
+    <linearGradient id="tahiniGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7ebd2"/>
+      <stop offset="50%" stop-color="#e8d09e"/>
+      <stop offset="100%" stop-color="#d5b372"/>
+    </linearGradient>
+    <filter id="tahiniShadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#tahiniShadow)">
+    <!-- Creamy lemon-garlic tahini drizzle ribbon -->
+    <path d="M138,108 C184,72 222,138 270,98 C318,58 358,136 406,96 C446,64 476,118 504,96" fill="none" stroke="url(#tahiniGrad)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M168,128 C216,102 252,148 308,118 C362,88 408,142 468,114" fill="none" stroke="#fbf3df" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
+    <!-- Roasted garlic & herb flecks -->
+    <circle cx="242" cy="108" r="2.8" fill="#4f772d"/>
+    <circle cx="330" cy="96" r="2.5" fill="#4f772d"/>
+    <circle cx="408" cy="104" r="2.8" fill="#4f772d"/>
+    <circle cx="288" cy="118" r="2.2" fill="#9a5b1e"/>
+  </g>
+</svg>
